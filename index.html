@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ubai — Web &amp; App Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f0e3;
+    --bg-elevated:#fffcf5;
+    --bg-inset:#efe2c8;
+    --gold:#7a2331;
+    --gold-bright:#a13b45;
+    --text:#2b2019;
+    --text-muted:#6e5f50;
+    --text-dim:#a0917c;
+    --border:#e2d3b4;
+    --border-bright:#cdb98f;
+    --radius:2px;
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'Inter', -apple-system, sans-serif;
+    --mono:'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--gold); color:#f7f0e3;}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+
+  img{max-width:100%; display:block;}
+
+  .wrap{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- Tab-bar nav ---------- */
+  .tabbar{
+    position:sticky; top:0; z-index:100;
+    background:rgba(247,240,227,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .tabbar-inner{
+    max-width:1100px; margin:0 auto;
+    display:flex; align-items:center;
+    padding:0 32px;
+    overflow-x:auto;
+  }
+  .tab-logo{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--gold);
+    padding:16px 20px 16px 0;
+    white-space:nowrap;
+    border-right:1px solid var(--border);
+    margin-right:4px;
+  }
+  .tab-logo span{color:var(--text-dim);}
+  .tab{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--text-muted);
+    padding:16px 18px;
+    white-space:nowrap;
+    border-right:1px solid var(--border);
+    position:relative;
+    transition:color .2s ease;
+    cursor:pointer;
+  }
+  .tab:hover{color:var(--text);}
+  .tab.active{color:var(--gold-bright);}
+  .tab.active::after{
+    content:'';
+    position:absolute; left:0; right:0; bottom:-1px;
+    height:2px; background:var(--gold);
+  }
+  .tab .dot{color:var(--gold); margin-right:6px;}
+  .tab-cta{
+    margin-left:auto;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--bg);
+    background:var(--gold);
+    padding:8px 16px;
+    border-radius:var(--radius);
+    white-space:nowrap;
+    transition:background .2s ease;
+  }
+  .tab-cta:hover{background:var(--gold-bright);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:96px 0 80px;
+    border-bottom:1px solid var(--border);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:64px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.08em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px; height:7px;
+    background:var(--gold);
+    border-radius:50%;
+    box-shadow:0 0 8px var(--gold);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+
+  h1{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(2.4rem, 4.4vw, 3.6rem);
+    line-height:1.08;
+    letter-spacing:-.01em;
+    margin-bottom:24px;
+  }
+  h1 em{
+    font-style:italic;
+    color:var(--gold-bright);
+    font-weight:500;
+  }
+  .hero-desc{
+    font-size:17px;
+    color:var(--text-muted);
+    max-width:46ch;
+    margin-bottom:36px;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    padding:13px 24px;
+    border-radius:var(--radius);
+    transition:all .2s ease;
+    display:inline-block;
+  }
+  .btn-primary{
+    background:var(--gold);
+    color:#f7f0e3;
+    font-weight:600;
+  }
+  .btn-primary:hover{background:var(--gold-bright); transform:translateY(-1px);}
+  .btn-ghost{
+    border:1px solid var(--border-bright);
+    color:var(--text);
+  }
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-bright);}
+
+  /* code window */
+  .code-window{
+    background:var(--bg-elevated);
+    border:1px solid var(--border);
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow:0 40px 80px -30px rgba(43,32,25,0.22);
+  }
+  .code-titlebar{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px;
+    background:var(--bg-inset);
+    border-bottom:1px solid var(--border);
+  }
+  .code-dot{width:10px; height:10px; border-radius:50%; background:var(--border-bright);}
+  .code-titlebar span{
+    margin-left:8px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-dim);
+  }
+  .code-body{
+    padding:24px 20px;
+    font-family:var(--mono);
+    font-size:13.5px;
+    line-height:1.85;
+  }
+  .code-body .ln{color:var(--text-dim); display:inline-block; width:20px; user-select:none;}
+  .code-body .kw{color:var(--gold-bright);}
+  .code-body .str{color:#4f7a52;}
+  .code-body .fn{color:#3f6f8f;}
+  .code-body .com{color:var(--text-dim); font-style:italic;}
+  .code-body .txt{color:var(--text);}
+  .caret{
+    display:inline-block; width:7px; height:15px;
+    background:var(--gold); margin-left:2px;
+    animation:blink 1s step-end infinite;
+    vertical-align:middle;
+  }
+  @keyframes blink{ 50%{opacity:0;} }
+
+  /* ---------- Section shell w/ gutter (signature) ---------- */
+  section{padding:88px 0; border-bottom:1px solid var(--border);}
+  .sec-head{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:40px;
+    margin-bottom:52px;
+  }
+  .sec-tag{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-dim);
+  }
+  .sec-tag b{color:var(--gold);}
+  h2{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(1.7rem, 2.6vw, 2.3rem);
+    letter-spacing:-.01em;
+  }
+  .gutter-block{
+    display:grid;
+    grid-template-columns:44px 1fr;
+  }
+  .gutter{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-dim);
+    line-height:1.9;
+    padding-top:2px;
+    user-select:none;
+    border-right:1px solid var(--border);
+  }
+  .gutter div{padding-right:14px; text-align:right;}
+  .gutter-content{padding-left:24px; line-height:1.9; color:var(--text-muted); font-size:15.5px;}
+  .gutter-content strong{color:var(--text); font-weight:600;}
+
+  /* about */
+  .about-body{max-width:64ch;}
+  .stat-row{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:1px; background:var(--border);
+    margin-top:44px;
+    border:1px solid var(--border);
+  }
+  .stat{background:var(--bg); padding:26px 22px;}
+  .stat-num{font-family:var(--serif); font-size:2.1rem; color:var(--gold-bright); font-weight:500;}
+  .stat-label{font-family:var(--mono); font-size:11.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.05em; margin-top:6px;}
+
+  /* services */
+  .svc-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:1px;
+    background:var(--border); border:1px solid var(--border);
+  }
+  .svc-card{background:var(--bg); padding:32px;}
+  .svc-index{font-family:var(--mono); font-size:12px; color:var(--gold); margin-bottom:14px;}
+  .svc-card h3{font-family:var(--serif); font-size:1.25rem; font-weight:500; margin-bottom:10px;}
+  .svc-card p{color:var(--text-muted); font-size:14.5px; line-height:1.75;}
+  .svc-stack{margin-top:16px; display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:var(--mono); font-size:11px; color:var(--text-dim);
+    border:1px solid var(--border-bright); padding:4px 9px; border-radius:20px;
+  }
+
+  /* work */
+  .work-list{display:flex; flex-direction:column;}
+  .work-item{
+    display:grid; grid-template-columns:120px 1fr auto;
+    gap:24px; align-items:baseline;
+    padding:26px 0; border-top:1px solid var(--border);
+    transition:padding-left .2s ease;
+  }
+  .work-item:hover{padding-left:10px;}
+  .work-item:last-child{border-bottom:1px solid var(--border);}
+  .work-year{font-family:var(--mono); font-size:12.5px; color:var(--text-dim);}
+  .work-name{font-family:var(--serif); font-size:1.25rem; font-weight:500;}
+  .work-meta{color:var(--text-muted); font-size:13.5px; margin-top:4px;}
+  .work-tag{font-family:var(--mono); font-size:11.5px; color:var(--gold); white-space:nowrap;}
+
+  /* blog */
+  .blog-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .blog-card{border:1px solid var(--border); padding:26px 22px; transition:border-color .2s ease;}
+  .blog-card:hover{border-color:var(--border-bright);}
+  .blog-date{font-family:var(--mono); font-size:11.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.05em;}
+  .blog-card h3{font-family:var(--serif); font-size:1.1rem; font-weight:500; margin:12px 0 10px; line-height:1.35;}
+  .blog-card p{color:var(--text-muted); font-size:13.5px; line-height:1.7;}
+  .blog-read{font-family:var(--mono); font-size:12px; color:var(--gold); margin-top:16px; display:inline-block;}
+
+  /* contact */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  .field{margin-bottom:20px;}
+  .field label{font-family:var(--mono); font-size:11.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.05em; display:block; margin-bottom:8px;}
+  .field input, .field textarea{
+    width:100%; background:var(--bg-elevated); border:1px solid var(--border-bright);
+    color:var(--text); padding:12px 14px; font-family:var(--sans); font-size:14.5px;
+    border-radius:var(--radius); resize:vertical;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--gold); outline:none;}
+  .contact-info dt{font-family:var(--mono); font-size:11.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.05em; margin-top:22px;}
+  .contact-info dt:first-child{margin-top:0;}
+  .contact-info dd{font-size:15.5px; margin-top:6px;}
+  .contact-info a:hover{color:var(--gold-bright);}
+  .avail{
+    margin-top:32px; padding:16px 18px; border:1px solid var(--border-bright);
+    display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:12.5px; color:var(--text-muted);
+  }
+  .avail .dot2{width:7px; height:7px; border-radius:50%; background:#7fb88a; box-shadow:0 0 8px #7fb88a;}
+
+  footer{padding:40px 0; }
+  .foot-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  .foot-row p{font-family:var(--mono); font-size:12px; color:var(--text-dim);}
+  .foot-links{display:flex; gap:22px;}
+  .foot-links a{font-family:var(--mono); font-size:12px; color:var(--text-muted); transition:color .2s ease;}
+  .foot-links a:hover{color:var(--gold-bright);}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .sec-head{grid-template-columns:1fr; gap:14px;}
+    .stat-row{grid-template-columns:1fr;}
+    .svc-grid{grid-template-columns:1fr;}
+    .work-item{grid-template-columns:1fr; gap:6px;}
+    .blog-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr; gap:36px;}
+    .gutter-block{grid-template-columns:30px 1fr;}
+    .wrap{padding:0 20px;}
+    .tabbar-inner{padding:0 20px;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="tabbar">
+  <div class="tabbar-inner">
+    <div class="tab-logo">ubai<span>.dev</span></div>
+    <a class="tab active" href="#about"><span class="dot">●</span>about.tsx</a>
+    <a class="tab" href="#services"><span class="dot">●</span>services.tsx</a>
+    <a class="tab" href="#work"><span class="dot">●</span>work.tsx</a>
+    <a class="tab" href="#blog"><span class="dot">●</span>blog.tsx</a>
+    <a class="tab" href="#contact"><span class="dot">●</span>contact.tsx</a>
+    <a class="tab-cta" href="#contact">Hire me →</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Available for new projects</div>
+      <h1>Building web &amp; app<br>products that feel <em>expensive.</em></h1>
+      <p class="hero-desc">I'm Ubai — a freelance web &amp; app developer based in Thoothukudi, working with founders and small teams who want their product to look and run like it belongs to a bigger budget than it had.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Start a project</a>
+        <a class="btn btn-ghost" href="#work">View recent work</a>
+      </div>
+    </div>
+    <div class="code-window">
+      <div class="code-titlebar">
+        <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+        <span>about-me.ts</span>
+      </div>
+      <div class="code-body">
+<div><span class="ln">1</span><span class="kw">const</span> <span class="txt">developer</span> = {</div>
+<div><span class="ln">2</span>&nbsp;&nbsp;name: <span class="str">"Ubai"</span>,</div>
+<div><span class="ln">3</span>&nbsp;&nbsp;base: <span class="str">"Thoothukudi, IN"</span>,</div>
+<div><span class="ln">4</span>&nbsp;&nbsp;stack: [<span class="str">"React"</span>, <span class="str">"Node"</span>, <span class="str">"Flutter"</span>],</div>
+<div><span class="ln">5</span>&nbsp;&nbsp;focus: <span class="str">"clean, fast, premium builds"</span>,</div>
+<div><span class="ln">6</span>&nbsp;&nbsp;<span class="fn">isAvailable</span>: () => <span class="kw">true</span>,</div>
+<div><span class="ln">7</span>};<span class="caret"></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag"><b>001</b> /about.tsx</div>
+      <h2>Who's building your product</h2>
+    </div>
+    <div class="gutter-block about-body">
+      <div class="gutter"><div>01</div><div>02</div><div>03</div><div>04</div><div>05</div></div>
+      <div class="gutter-content">
+        <p><strong>I build the full stack of a digital product</strong> — from the first Figma frame to the deployed app — so founders don't have to stitch together three freelancers who don't talk to each other.</p>
+        <p style="margin-top:14px;">Over the last few years I've shipped marketing sites, SaaS dashboards, and mobile apps for clients across India, the US, and the UAE — always with the same rule: it should feel premium, load fast, and never look like a template.</p>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Projects shipped</div></div>
+      <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Repeat / referral clients</div></div>
+      <div class="stat"><div class="stat-num">4.9</div><div class="stat-label">Avg. client rating</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag"><b>002</b> /services.tsx</div>
+      <h2>What I can build for you</h2>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-index">// 01</div>
+        <h3>Web Design &amp; Development</h3>
+        <p>Marketing sites, portfolios, and dashboards built custom — no bloated page-builder, no generic templates.</p>
+        <div class="svc-stack"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Webflow</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-index">// 02</div>
+        <h3>App Development</h3>
+        <p>Cross-platform mobile apps from idea to app-store launch, with clean architecture that's easy to extend later.</p>
+        <div class="svc-stack"><span class="chip">Flutter</span><span class="chip">React Native</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-index">// 03</div>
+        <h3>E-commerce &amp; SaaS</h3>
+        <p>Storefronts and subscription products with payments, auth, and admin tooling wired up correctly the first time.</p>
+        <div class="svc-stack"><span class="chip">Shopify</span><span class="chip">Stripe</span><span class="chip">Supabase</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-index">// 04</div>
+        <h3>Maintenance &amp; Scaling</h3>
+        <p>Already have a product? I take over messy codebases, fix performance issues, and keep shipping features.</p>
+        <div class="svc-stack"><span class="chip">Code audit</span><span class="chip">CI/CD</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag"><b>003</b> /work.tsx</div>
+      <h2>Recent builds</h2>
+    </div>
+    <p style="font-family:var(--mono); font-size:12.5px; color:var(--text-dim); margin-bottom:6px;">// personal demo projects — built to explore different product types</p>
+    <div class="work-list">
+      <a class="work-item" href="lumen.html" target="_blank">
+        <div class="work-year">Demo</div>
+        <div>
+          <div class="work-name">Lumen Finance</div>
+          <div class="work-meta">SaaS dashboard concept — payments, MRR &amp; runway in one view</div>
+        </div>
+        <div class="work-tag">Web App</div>
+      </a>
+      <a class="work-item" href="verdant.html" target="_blank">
+        <div class="work-year">Demo</div>
+        <div>
+          <div class="work-name">Verdant Living</div>
+          <div class="work-meta">D2C plant-store landing page with a subscription section</div>
+        </div>
+        <div class="work-tag">E-commerce</div>
+      </a>
+      <a class="work-item" href="nimbly.html" target="_blank">
+        <div class="work-year">Demo</div>
+        <div>
+          <div class="work-name">Nimbly</div>
+          <div class="work-meta">Task-management mobile app concept for small teams</div>
+        </div>
+        <div class="work-tag">Mobile App</div>
+      </a>
+      <a class="work-item" href="studio-marrow.html" target="_blank">
+        <div class="work-year">Demo</div>
+        <div>
+          <div class="work-name">Studio Marrow</div>
+          <div class="work-meta">Portfolio &amp; booking site concept for an interior design studio</div>
+        </div>
+        <div class="work-tag">Web Design</div>
+      </a>
+      <a class="work-item" href="pulse.html" target="_blank">
+        <div class="work-year">Demo</div>
+        <div>
+          <div class="work-name">Pulse</div>
+          <div class="work-meta">Fitness app landing page concept with a data-driven angle</div>
+        </div>
+        <div class="work-tag">Mobile App</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag"><b>004</b> /blog.tsx</div>
+      <h2>Notes on building products</h2>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-date">Jul 2026</div>
+        <h3>Why your MVP shouldn't look like an MVP</h3>
+        <p>Clients trust what looks finished. Here's how I balance speed and polish on a tight timeline.</p>
+        <span class="blog-read">Read note →</span>
+      </div>
+      <div class="blog-card">
+        <div class="blog-date">Jun 2026</div>
+        <h3>Choosing between Flutter and React Native in 2026</h3>
+        <p>A practical breakdown for founders deciding on a mobile stack — no framework wars, just trade-offs.</p>
+        <span class="blog-read">Read note →</span>
+      </div>
+      <div class="blog-card">
+        <div class="blog-date">May 2026</div>
+        <h3>A freelancer's guide to scoping fixed-price projects</h3>
+        <p>How I write proposals that protect both the client's budget and my own sanity.</p>
+        <span class="blog-read">Read note →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag"><b>005</b> /contact.tsx</div>
+      <h2>Let's build something</h2>
+    </div>
+    <div class="contact-grid">
+      <form onsubmit="event.preventDefault(); this.querySelector('.btn-primary').textContent='Sent ✓';">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@company.com" required>
+        </div>
+        <div class="field">
+          <label for="msg">Project details</label>
+          <textarea id="msg" rows="4" placeholder="Tell me what you're building..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="border:none; cursor:pointer;">Send message</button>
+      </form>
+      <div>
+        <dl class="contact-info">
+          <dt>Email</dt>
+          <dd><a href="mailto:ubaifrancis559@gmail.com">ubaifrancis559@gmail.com</a></dd>
+          <dt>Phone</dt>
+          <dd><a href="tel:+919715666167">+91 97156 66167</a></dd>
+          <dt>WhatsApp</dt>
+          <dd><a href="https://wa.me/919715666167" target="_blank">Chat on WhatsApp →</a></dd>
+          <dt>Instagram</dt>
+          <dd><a href="https://instagram.com/
+https://www.instagram.com/bui_ldwebsite?igsh=MWtvdXc2ZGk4dXA2cg==" target="_blank">
+https://www.instagram.com/bui_ldwebsite?igsh=MWtvdXc2ZGk4dXA2cg==</a></dd>
+          <dt>Based in</dt>
+          <dd>Thoothukudi, Tamil Nadu — working with clients worldwide</dd>
+        </dl>
+        <div class="avail"><div class="dot2"></div> Currently booking projects for QuickBooks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <p>© 2026 Ubai. Built line by line.</p>
+    <div class="foot-links">
+      <a href="https://wa.me/919715666167" target="_blank">WhatsApp</a>
+      <a href="https://instagram.com/
+https://www.instagram.com/bui_ldwebsite?igsh=MWtvdXc2ZGk4dXA2cg==" target="_blank">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">GitHub</a>
+      <a href="#">Upwork</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const sections = document.querySelectorAll('section[id]');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        tabs.forEach(t=>t.classList.remove('active'));
+        const match = document.querySelector('.tab[href="#'+e.target.id+'"]');
+        if(match) match.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-40% 0px -55% 0px'});
+  sections.forEach(s=>io.observe(s));
+</script>
+
+</body>
+</html>

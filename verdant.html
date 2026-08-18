@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verdant — Plants for city homes</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2ea;--ink:#1f2a1c;--green:#3f5d3a;--green-deep:#243821;--clay:#b96a45;--muted:#6b7263;--card:#fffdf8;--border:#e2dbc9;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px;}
+nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0;max-width:1100px;margin:0 auto;padding-left:32px;padding-right:32px;}
+.logo{font-family:'Fraunces',serif;font-weight:600;font-size:22px;}
+.navlinks{display:flex;gap:32px;font-size:14px;color:var(--muted);}
+.badge{display:inline-block;background:var(--green);color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;letter-spacing:.03em;}
+.hero{padding:56px 0 90px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.4rem,4.5vw,3.6rem);line-height:1.05;margin:22px 0;}
+.hero p{color:var(--muted);font-size:17px;max-width:42ch;margin-bottom:32px;}
+.btn{display:inline-block;padding:14px 26px;border-radius:30px;font-size:14px;font-weight:600;}
+.btn-fill{background:var(--green-deep);color:#fff;}
+.hero-img{aspect-ratio:4/5;background:linear-gradient(155deg,#7c9a6f,#3f5d3a);border-radius:16px;position:relative;overflow:hidden;}
+.hero-img::after{content:'🌿';position:absolute;font-size:120px;bottom:-20px;right:-10px;opacity:.5;}
+.price-tag{position:absolute;top:20px;left:20px;background:#fffdf8;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;}
+section{padding:70px 0;border-top:1px solid var(--border);}
+.section-label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);font-weight:600;margin-bottom:10px;}
+h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.9rem;margin-bottom:40px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.pcard-img{height:200px;background:linear-gradient(135deg,#9db98c,#4f7247);}
+.pcard-body{padding:20px;}
+.pcard h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.1rem;margin-bottom:6px;}
+.pcard .pmeta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;}
+.pprice{font-weight:600;}
+.small-btn{font-size:12px;background:var(--green-deep);color:#fff;padding:8px 14px;border-radius:20px;}
+.subscribe{background:var(--green-deep);color:#fff;border-radius:20px;padding:56px 48px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;}
+.subscribe h2{color:#fff;margin:0;}
+.subscribe p{opacity:.8;max-width:36ch;margin-top:8px;}
+.demo-note{background:#fff3e0;border:1px solid #e8c9a0;padding:14px 20px;border-radius:10px;font-size:13px;color:#7a5a2f;margin-top:60px;}
+footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;}
+@media(max-width:800px){.hero{grid-template-columns:1fr;}.grid3{grid-template-columns:1fr;}nav{padding:20px;}}
+</style>
+</head>
+<body>
+<nav><div class="logo">verdant</div><div class="navlinks"><a href="#">Shop</a><a href="#">Care Guides</a><a href="#">About</a></div><span class="badge">Free delivery ₹999+</span></nav>
+<div class="wrap">
+<header class="hero">
+  <div>
+    <span class="section-label">D2C Plant Store</span>
+    <h1>Plants that survive city apartments.</h1>
+    <p>Low-light, low-fuss houseplants picked for balconies and desks, delivered with a care card and a 30-day thrive guarantee.</p>
+    <a class="btn btn-fill" href="#">Shop the collection</a>
+  </div>
+  <div class="hero-img"><div class="price-tag">From ₹399</div></div>
+</header>
+
+<section>
+  <span class="section-label">Bestsellers</span>
+  <h2>Plants people don't kill</h2>
+  <div class="grid3">
+    <div class="pcard"><div class="pcard-img"></div><div class="pcard-body"><h3>Snake Plant</h3><p style="color:var(--muted);font-size:13px;">Almost impossible to kill</p><div class="pmeta"><span class="pprice">₹449</span><span class="small-btn">Add</span></div></div></div>
+    <div class="pcard"><div class="pcard-img" style="background:linear-gradient(135deg,#c9d9a8,#6f8f52);"></div><div class="pcard-body"><h3>ZZ Plant</h3><p style="color:var(--muted);font-size:13px;">Thrives in low light</p><div class="pmeta"><span class="pprice">₹599</span><span class="small-btn">Add</span></div></div></div>
+    <div class="pcard"><div class="pcard-img" style="background:linear-gradient(135deg,#b6c9a0,#3f5d3a);"></div><div class="pcard-body"><h3>Money Plant</h3><p style="color:var(--muted);font-size:13px;">Trailing, great for shelves</p><div class="pmeta"><span class="pprice">₹299</span><span class="small-btn">Add</span></div></div></div>
+  </div>
+</section>
+
+<section style="border-top:none;">
+  <div class="subscribe">
+    <div><h2>Never forget to water.</h2><p>Join the Verdant care club for monthly plant-food refills and seasonal repotting reminders.</p></div>
+    <a class="btn" style="background:#fff;color:var(--green-deep);" href="#">Join for ₹199/mo</a>
+  </div>
+  <div class="demo-note">This is a personal demo project built to showcase e-commerce UI/UX design — not a live store.</div>
+</section>
+</div>
+<footer>Designed &amp; built by Kabilan Raj — demo project</footer>
+</body>
+</html>

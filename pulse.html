@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulse — Train smarter</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0f;--lime:#d4ff3f;--ink:#fff;--muted:#9b9b9f;--card:#18181b;--red:#ff4757;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;}
+h1,h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px;}
+nav{display:flex;justify-content:space-between;align-items:center;padding:28px 32px;max-width:1100px;margin:0 auto;}
+.logo{font-family:'Archivo Black',sans-serif;font-size:22px;}
+.logo span{color:var(--lime);}
+.btn{padding:14px 28px;border-radius:100px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;display:inline-block;}
+.btn-fill{background:var(--lime);color:#0d0d0f;}
+.hero{padding:50px 0 30px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:center;}
+.tag{display:inline-flex;align-items:center;gap:8px;background:#1e1e22;padding:8px 16px;border-radius:100px;font-size:12px;color:var(--muted);margin-bottom:26px;}
+.tag b{color:var(--lime);}
+h1{font-size:clamp(2.6rem,5.5vw,4.2rem);line-height:0.98;margin-bottom:24px;}
+h1 .out{-webkit-text-stroke:1.5px var(--ink);color:transparent;}
+.hero p{color:var(--muted);max-width:38ch;margin-bottom:34px;font-size:16px;}
+.hero-actions{display:flex;gap:14px;margin-bottom:40px;}
+.btn-ghost{border:1px solid #333;}
+.stat-row{display:flex;gap:40px;}
+.stat b{font-family:'Archivo Black',sans-serif;font-size:1.6rem;display:block;color:var(--lime);}
+.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+.visual{aspect-ratio:3/4;border-radius:24px;background:linear-gradient(160deg,#232326,#0d0d0f);border:1px solid #232326;position:relative;overflow:hidden;}
+.ring{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.ring svg{width:70%;}
+.ring-center{position:absolute;text-align:center;}
+.ring-center b{font-family:'Archivo Black',sans-serif;font-size:2.4rem;display:block;}
+.ring-center span{font-size:11px;color:var(--muted);text-transform:uppercase;}
+section{padding:80px 0;border-top:1px solid #1e1e22;}
+.section-label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);font-weight:700;margin-bottom:10px;}
+h2{font-size:2rem;margin-bottom:40px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.fcard{background:var(--card);border-radius:16px;padding:26px;border:1px solid #232326;}
+.fcard b.num{color:var(--lime);font-family:'Archivo Black',sans-serif;font-size:1.4rem;}
+.fcard h3{font-size:1.05rem;margin:12px 0 8px;text-transform:none;font-family:'Inter',sans-serif;font-weight:600;}
+.fcard p{color:var(--muted);font-size:13.5px;}
+.demo-note{background:#18181b;border:1px solid #2a2a2e;padding:14px 20px;border-radius:12px;font-size:13px;color:var(--muted);margin-top:26px;text-align:center;}
+footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;}
+@media(max-width:800px){.hero{grid-template-columns:1fr;}.grid3{grid-template-columns:1fr;}.stat-row{gap:24px;}}
+</style>
+</head>
+<body>
+<nav><div class="logo">pulse<span>.</span></div><a class="btn btn-fill" href="#">Join now</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div>
+    <div class="tag">🔥 <b>2,400</b> workouts logged this week</div>
+    <h1>Train with <span class="out">DATA,</span><br>not guesswork.</h1>
+    <p>Pulse builds your workout plan around real recovery data — no generic programs, no burnout.</p>
+    <div class="hero-actions"><a class="btn btn-fill" href="#">Start free trial</a><a class="btn btn-ghost" href="#">See how it works</a></div>
+    <div class="stat-row">
+      <div class="stat"><b>50K+</b><span>Active users</span></div>
+      <div class="stat"><b>4.9</b><span>App rating</span></div>
+      <div class="stat"><b>1.2M</b><span>Workouts tracked</span></div>
+    </div>
+  </div>
+  <div class="visual">
+    <div class="ring">
+      <svg viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="80" stroke="#232326" stroke-width="14" fill="none"/>
+        <circle cx="100" cy="100" r="80" stroke="#d4ff3f" stroke-width="14" fill="none" stroke-dasharray="502" stroke-dashoffset="120" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+      </svg>
+      <div class="ring-center"><b>76%</b><span>Recovery</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <span class="section-label">How it works</span>
+  <h2>Three steps to a smarter plan</h2>
+  <div class="grid3">
+    <div class="fcard"><b class="num">01</b><h3>Sync your data</h3><p>Connect your wearable or log manually — Pulse adapts either way.</p></div>
+    <div class="fcard"><b class="num">02</b><h3>Get your plan</h3><p>A weekly plan built around your actual recovery, not a fixed template.</p></div>
+    <div class="fcard"><b class="num">03</b><h3>Train & adjust</h3><p>Pulse re-balances your week automatically if you miss a session.</p></div>
+  </div>
+  <div class="demo-note">This is a personal demo project — a fitness app landing page concept, not a published app.</div>
+</section>
+</div>
+<footer>Designed &amp; built by Kabilan Raj — demo project</footer>
+</body>
+</html>
